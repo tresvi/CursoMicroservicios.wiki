@@ -28,8 +28,23 @@ Dicha archivo realizará una compílación multistage de la aplicación. En el p
 * El segundo se encaga de hacer el "publish" (proceso que recopila todos los archivos necesarios para que la aplicación web pueda correr y los almacena en una sola carpeta para hacerla autocontenida). 
 * Finalmente el ultimo bloque, se encarga de copiarlo a un contenedor que contiene unicamente el runtime (sin el SDK para hacer una imagen mas liviana).
 
-El contenido mostrado anteriormente, deberá ser guardado en un archivo llamado Dockerfile sin extensión (el mismo podría tenerla, pero los comandos de este ejemplo ) en la carpeta donde se encuentra el archivo del proyector de transferencias. En nuestro repo sería la ubicación del Transferencas.Web.Api.csproj
+El contenido mostrado anteriormente, deberá ser guardado en un archivo llamado Dockerfile sin extensión en la carpeta donde se encuentra el archivo del proyector de transferencias. En nuestro repo sería la ubicación del Transferencas.Web.Api.csproj
 
-## Compilación de la imagen
-Una vez que el proyecto tiene
-Una vez que el archivo 
+## Compilación de la imagen y ejecución
+Una vez que el proyecto tiene su archivo Dockerfile, abrir una consola de Powershell, dirigirse a la **carpeta de la solución** (no a la del proyecto) y ejecutar el siguiente comando docker build para compilar la imagen:
+
+**docker build -t NombreDeLaImagen:NroVersion ./ -f "PathRelativoAlDockerFile"**
+
+En nuestro caso quedaría:
+```powershell
+docker build -t transferenciaswebapi:latest ./ -f "Transferencias.Web.Api//Dockerfile"
+```
+Una vez finalizada la compilación (puede tardar unos minutos solo la primera vez), proceder a ejecutarla en un contenedor con el comando run:
+```powershell
+docker run -d -p 6010:80 transferenciaswebapi:latest
+```
+Luego de unos instantes, la misma debería haber levantado sin problemas. Para comprobarlo, abrir un browser y dirigirse [http://localhost:6010/swagger/index.html](http://localhost:6010/swagger/index.html) donde se podrá acceder al swagger de la aplicación (los metodos que acceden a la D.B. no funcionaran, porque la base no fue containerizada).
+
+
+
+
