@@ -23,10 +23,10 @@ COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "Transferencias.Web.Api.dll"]
 ```
 
-Dicha archivo realizará una compílación multistage de la aplicación. En el pueden notarse 3 distintos "párrafos" o bloques. 
-* El primero solo contiene el SDK (herramientas de compilación de .NET 6). Mediante el comando **dotnet restore** se encarga de realizar la restauración de los paquetes y la compilación del mismo. 
-* El segundo se encaga de hacer el "publish" (proceso que recopila todos los archivos necesarios para que la aplicación web pueda correr y los almacena en una sola carpeta para hacerla autocontenida). 
-* Finalmente el ultimo bloque, se encarga de copiarlo a un contenedor que contiene unicamente el runtime (sin el SDK para hacer una imagen mas liviana).
+Dicha archivo realizará una compilación multistage de la aplicación. En el pueden notarse 4 distintos "párrafos" o bloques. 
+* El segundo refiere a un contenedor que solo contiene el SDK (herramientas de compilación de .NET 6). Mediante el comando **dotnet restore** se encarga de realizar la restauración de los paquetes y posteriormente con **dotnet build** de la compilación del mismo. 
+* El tercero se encaga de hacer el "publish" (proceso que recopila todos los archivos necesarios para que la aplicación web pueda correr y los almacena en una sola carpeta para hacerla autocontenida). 
+* Finalmente el ultimo bloque, se encarga de copiarlo a un contenedor que contiene unicamente el runtime de .NET 6 (sin el SDK para hacer una imagen mas liviana).
 
 El contenido mostrado anteriormente, deberá ser guardado en un archivo llamado Dockerfile sin extensión en la carpeta donde se encuentra el archivo del proyector de transferencias. En nuestro repo sería la ubicación del Transferencas.Web.Api.csproj
 
