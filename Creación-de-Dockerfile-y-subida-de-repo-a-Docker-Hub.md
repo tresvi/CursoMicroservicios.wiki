@@ -45,6 +45,21 @@ docker run -d -p 6010:80 transferenciaswebapi:latest
 ```
 Luego de unos instantes, la misma debería haber levantado sin problemas. Para comprobarlo, abrir un browser y dirigirse [http://localhost:6010/swagger/index.html](http://localhost:6010/swagger/index.html) donde se podrá acceder al swagger de la aplicación (los metodos que acceden a la D.B. no funcionaran, porque la base no fue containerizada).
 
+## Subir la imagen al repositorio Docker Hub
+Como primer paso, se deberá ingresar a [https://hub.docker.com/](https://hub.docker.com/). Si no se posee una cuenta, crear una, luego loguearse con la misma.
+Para poder subir la imagen al repositorio de docker, primero debe "taggearse" la imagen con el comando "docker tag":
+**docker tag miImagen:nroVersion nombreDeUsuario/miImagen:nroVersion**
+En nuestro caso quedaría:
+```powershell
+docker tag transferenciaswebapi:latest SU_USUARIO_DOCKER/transferenciaswebapi:latest
+```
+Una vez taggeada la imagen, se podrá subir al repositorio con el siguiente comando:
+```powershell
+docker push SU_USUARIO_DOCKER/transferenciaswebapi:latest
+```
+NOTA: Tanto los tags y referencias a Nro. de Versión de los comandos docker deben ser en letras minúsculas sin caracteres especiales.
 
+## Código de ejemplo.
+En el código del presente repositorio, se encuentran los proyectos de Api Clientes y Api Transferencias actualizados con el Dockerfile correspondiente.
 
 
