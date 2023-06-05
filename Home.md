@@ -6,4 +6,6 @@ Este repositorio esta destinado a brindar codigo de apoyo y los procedimientos n
 * [Implementación básica de Serilog](https://github.com/tresvi/CursoMicroservicios/wiki/Implementaci%C3%B3n-b%C3%A1sica-de-Serilog)
 * [Implementación básica de Kafka (Productor+Consumidor)](https://github.com/tresvi/CursoMicroservicios/wiki/Implementaci%C3%B3n-b%C3%A1sica-Kafkao)
 * [Implementación de Instrumentación Automática](https://github.com/tresvi/CursoMicroservicios/wiki/Implementaci%C3%B3n-de-Instrumentaci%C3%B3n-Autom%C3%A1tica)
+* [Creación de Dockerfile y subida de Imagen repositorio Docker Hub](https://github.com/tresvi/CursoMicroservicios/wiki/Creaci%C3%B3n-de-Dockerfile-y-subida-de-Imagen-repositorio-Docker-Hub)
+
 
