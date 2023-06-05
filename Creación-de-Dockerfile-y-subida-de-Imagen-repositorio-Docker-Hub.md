@@ -63,6 +63,6 @@ NOTA: Tanto los tags y referencias a Nro. de Versión de los comandos docker deb
 Adicionalmente, siempre se recomienda agregar el archivo .dockerignore. Una copia del mismo puede ser tomada de aqui: [.dockerignore](https://github.com/tresvi/CursoMicroservicios/blob/main/.dockerignore). El mismo detalla los archivos que no deben incluirse en los armados de las imagenes, ya que incrementarían el peso de la misma de forma innecesaria. En este este deberá ser copiado en la carpta donde se encuentra el archivo de la solución ".sln"
 
 ## Código de ejemplo
-En el código del presente repositorio, se encuentran los proyectos de Api Clientes y Api Transferencias actualizados con el Dockerfile correspondiente.
+En el código del [presente repositorio](https://github.com/tresvi/CursoMicroservicios), se encuentran los proyectos de Api Clientes y Api Transferencias actualizados con el Dockerfile correspondiente.
 
 
