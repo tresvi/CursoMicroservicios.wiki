@@ -52,6 +52,6 @@ Variables de Entorno
 Las variables de entorno mostradas anteriormente, para el caso de esta Api, coinciden con las properties mas importantes del archivo de configuración de la Api que se está deployando, esto no es casualidad, si no que se hace adrede para que la aplicación utilice estas en lugar de las que tiene en el archivo de configuración. Dicha funcionalidad es propia de las funciones de lectura de configuración de .NET 6, por lo que a nivel codigo no hace falta hacer ninguna adecuación. Las funciones de lectura de configuración tienen una prioridad definida en la cual primero buscan la configuración en una variable de entorno, y en caso de no encontrarla, utilizarán el archivo appsetings.json, de esta manera, se facilita el debug en desarrollo y el deploy en producción.
 
 ## Prueba 
-minikube start
+minikube start <br>
 minikube dashboard
 
