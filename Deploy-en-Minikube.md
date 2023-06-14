@@ -1,4 +1,7 @@
-## Archivos necesarios Deployment y Service
+# Archivos necesarios para el deploy
+El deploy de la aplicación en minikube se deberá realizar utilizando un archivo de Deploy (instalación de la aplicacion propiamente dicha) y otro para levantar un service (pod extra para interfacear el pod dentro del nodo con la red externa)
+
+## Archivos Deployment
 Para poder levantar la aplicación en Minikube, serán necesarios 2 archivos: El archivo de Deploy y el de Service
 Todos los archivos aqui mostrados, se encuentran presentes en el codigo de este repositorio y listo para usar.
 
