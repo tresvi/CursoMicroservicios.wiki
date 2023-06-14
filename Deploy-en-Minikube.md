@@ -1,0 +1,57 @@
+## Archivos necesarios Deployment y Service
+Para poder levantar la aplicación en Minikube, serán necesarios 2 archivos: El archivo de Deploy y el de Service
+Todos los archivos aqui mostrados, se encuentran presentes en el codigo de este repositorio y listo para usar.
+
+Creación de archivo Deploy
+Para realizar el deploy del proyecto en minikube/kubernetes, será necesario crear un archivo que describa el proceso de despliegue del mismo. Para el ejemplo de la Api de transferencias, dicho archivo es el siguiente:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transferencias-deploy
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: transferenciaswebapi
+  minReadySeconds: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: transferenciaswebapi
+    spec:
+      containers:
+        - name: transferencias-pod
+          image: tresvi/transferenciaswebapi:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: ConnectionStrings__DefaultConnection
+              value: Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Clientes;Integrated Security=True;Connect Timeout=30;Encrypt=False;
+            - name: Clientes__Url
+              value: clientes-svc
+            - name: OpenTelemetry__Url
+              value: http://localhost:4317
+```
+
+A continuación se destacan los puntos mas interesantes en las entradas del archivo:
+* Replicas: Es el numero de pods que se levantaran en simultaneo de la aplicación en cuestión. Recordar que es buena práctica que un Pod solo contenga un contenedor de la aplicación en cuestión.
+* Containers: Define las propiedades del contenedor que ejecutará la app. Dentro de este tag, podemos ver las siguientes e importantes propiedades:
+  1. **name**: Nombre que se le dará a la instancia
+  2. **image**: Imagen a partir de la cual se creará el contenedor, en este caso se toma por default de Docker Hub
+  3. **ports**: Puertos que expondra el contenedor. Normalmente para una Web Api en .NET se expondrá el 80 (o el 413 si es https, pero dicha practica no es común)
+  4. **env**: Expone una lista de variables de entorno que serán incluidas en el contenedor. Por cada variable descriptam se deberá especificar su nombre (propiedad **name**) y su valor (propiedad **value**)
+
+Variables de Entorno
+Las variables de entorno mostradas anteriormente, para el caso de esta Api, coinciden con las properties mas importantes del archivo de configuración de la Api que se está deployando, esto no es casualidad, si no que se hace adrede para que la aplicación utilice estas en lugar de las que tiene en el archivo de configuración. Dicha funcionalidad es propia de las funciones de lectura de configuración de .NET 6, por lo que a nivel codigo no hace falta hacer ninguna adecuación. Las funciones de lectura de configuración tienen una prioridad definida en la cual primero buscan la configuración en una variable de entorno, y en caso de no encontrarla, utilizarán el archivo appsetings.json, de esta manera, se facilita el debug en desarrollo y el deploy en producción.
+
+## Prueba 
+minikube start
+minikube dashboard
+
