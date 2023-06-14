@@ -1,11 +1,11 @@
 # Archivos necesarios para el deploy
-El deploy de la aplicación en minikube se deberá realizar utilizando un archivo de Deploy (instalación de la aplicacion propiamente dicha) y otro para levantar un service (pod extra para interfacear el pod dentro del nodo con la red externa)
-
-## Archivos Deployment
-Para poder levantar la aplicación en Minikube, serán necesarios 2 archivos: El archivo de Deploy y el de Service
+El presente deploy de aplicación en minikube se realizará utilizando un archivo de Deploy (instalación de la aplicacion propiamente dicha) y otro para levantar un service (pod extra para interfacear el pod de la aplicación con la red externa).
 Todos los archivos aqui mostrados, se encuentran presentes en el codigo de este repositorio y listo para usar.
 
-Creación de archivo Deploy
+## Archivo Deployment
+Es el archivo necesario para desplegar la aplicación dentro del cluster. 
+
+### Creación de archivo Deploy
 Para realizar el deploy del proyecto en minikube/kubernetes, será necesario crear un archivo que describa el proceso de despliegue del mismo. Para el ejemplo de la Api de transferencias, dicho archivo es el siguiente:
 
 ```yaml
@@ -51,10 +51,35 @@ A continuación se destacan los puntos mas interesantes en las entradas del arch
   3. **ports**: Puertos que expondra el contenedor. Normalmente para una Web Api en .NET se expondrá el 80 (o el 413 si es https, pero dicha practica no es común)
   4. **env**: Expone una lista de variables de entorno que serán incluidas en el contenedor. Por cada variable descriptam se deberá especificar su nombre (propiedad **name**) y su valor (propiedad **value**)
 
-Variables de Entorno
+### Nota sobre las variables de Entorno
 Las variables de entorno mostradas anteriormente, para el caso de esta Api, coinciden con las properties mas importantes del archivo de configuración de la Api que se está deployando, esto no es casualidad, si no que se hace adrede para que la aplicación utilice estas en lugar de las que tiene en el archivo de configuración. Dicha funcionalidad es propia de las funciones de lectura de configuración de .NET 6, por lo que a nivel codigo no hace falta hacer ninguna adecuación. Las funciones de lectura de configuración tienen una prioridad definida en la cual primero buscan la configuración en una variable de entorno, y en caso de no encontrarla, utilizarán el archivo appsetings.json, de esta manera, se facilita el debug en desarrollo y el deploy en producción.
+
+## Archivo Service
+Es el archivo necesario para crear el servicio que conecte el pod recien creado con la red externa para que dicha aplicación pueda ser consumida por clientes.
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: transferencias-svc
+  labels:
+    app: transferenciaswebapi
+spec:
+  type: NodePort
+  ports:
+  - port: 80
+    nodePort: 30002
+    targetPort: 80
+    protocol: TCP
+  selector:
+    app: transferenciaswebapi
+```
+
+A continuación se destacan los puntos mas interesantes en las entradas del archivo: <br>
+**EN CONSTRUCCION**
 
 ## Prueba 
 minikube start <br>
-minikube dashboard
+minikube dashboard <br>
+**EN CONSTRUCCION**
 
