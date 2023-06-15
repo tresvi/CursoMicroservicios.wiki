@@ -46,10 +46,11 @@ spec:
 A continuación se destacan los puntos mas interesantes en las entradas del archivo:
 * Replicas: Es el numero de pods que se levantaran en simultaneo de la aplicación en cuestión. Recordar que es buena práctica que un Pod solo contenga un contenedor de la aplicación en cuestión.
 * Containers: Define las propiedades del contenedor que ejecutará la app. Dentro de este tag, podemos ver las siguientes e importantes propiedades:
-  1. **name**: Nombre que se le dará a la instancia
-  2. **image**: Imagen a partir de la cual se creará el contenedor, en este caso se toma por default de Docker Hub
-  3. **ports**: Puertos que expondra el contenedor. Normalmente para una Web Api en .NET se expondrá el 80 (o el 413 si es https, pero dicha practica no es común)
-  4. **env**: Expone una lista de variables de entorno que serán incluidas en el contenedor. Por cada variable descriptam se deberá especificar su nombre (propiedad **name**) y su valor (propiedad **value**)
+  1. **kind**: Tipo de archivo.
+  2. **name**: Nombre que se le dará a la instancia.
+  3. **image**: Imagen a partir de la cual se creará el contenedor, en este caso se toma por default de Docker Hub.
+  4. **ports**: Puertos que expondra el contenedor. Normalmente para una Web Api en .NET se expondrá el 80 (o el 413 si es https, pero dicha practica no es común).
+  5. **env**: Expone una lista de variables de entorno que serán incluidas en el contenedor. Por cada variable descriptam se deberá especificar su nombre (propiedad **name**) y su valor (propiedad **value**).
 
 ### Nota sobre las variables de Entorno
 Las variables de entorno mostradas anteriormente, para el caso de esta Api, coinciden con las properties mas importantes del archivo de configuración de la Api que se está deployando, esto no es casualidad, si no que se hace adrede para que la aplicación utilice estas en lugar de las que tiene en el archivo de configuración. Dicha funcionalidad es propia de las funciones de lectura de configuración de .NET 6, por lo que a nivel codigo no hace falta hacer ninguna adecuación. Las funciones de lectura de configuración tienen una prioridad definida en la cual primero buscan la configuración en una variable de entorno, y en caso de no encontrarla, utilizarán el archivo appsetings.json, de esta manera, se facilita el debug en desarrollo y el deploy en producción.
@@ -76,6 +77,19 @@ spec:
 ```
 
 A continuación se destacan los puntos mas interesantes en las entradas del archivo: <br>
+* kind: Tipo de archivo
+* type: En este caso, Nodeport, un tipo de service que expone un Pod al exterior.
+* ports: Colección que define como se realizará la conexión entre los puertos de los pods, con el service y el puerto del nodo.
+   1. nodePort: es el nro. de puerto que se expondrá a los clinetes externos. Por medio de este, los usuarios deberan consumir el servicio.
+   2. port: es el puerto que el service utilizará para conectarse con el pod.
+   3. targetport: es el puerto del pod al cual el "port" mencionado en el punto anterior, se conectará. 
+  Para clarificar lo recién explicado, se muestra a continuación un grafico de como un cliente externo llega a un pod. En el se vé que la unica manera posible de acceder a los pods dentro del Nodo es por medio de un Service.
+
+<br> * Imagen *
+
+Ejecución del deployment
+En primer lugar, se deberá tener instalado minikube
+
 **EN CONSTRUCCION**
 
 ## Prueba 
