@@ -101,15 +101,15 @@ minikube dashboard
 Este comando abrirá un browser en una pagina local que permite visualizar el estado de minikube, sus pods, services, etc.
 A continuación ejecutar el deploy del microservicio de transferencias. Para esto, abrir una nueva consola de powershell, situarse en la carpeta donde se encuentre el mismo y ejecutar la siguiente linea de comando
 ```powershell
-minikube apply -f transferencias-deploy.yml
+kubectl apply -f transferencias-deploy.yml
 ```
 Hasta este punto, tendremos los pods del microservicio (5 en este ejemplo), pero los mismos estan en una red privada dentro del nodo, con lo cual no son accesibles. Para poder acceder a ellos debemos ejecutar el archivo que crea el Service
 ```powershell
-minikube apply -f transferencias-service.yml
+kubectl apply -f transferencias-service.yml
 ```
 Una vez levantado el servicio, en caso de windows, aun no se podrá acceder hasta que no se ejecute el siguiente comando:
 ```powershell
-minikube service transferencias-svc
+kubectl service transferencias-svc
 ```
 Donde "transferencias-svc" hace referencia a la propiedad "name" definida en el archivo del template del servicio "transferencias-service.yml"
 Una vez ejecutado, se abrirá un browser llevandonos al microservicio Transferencias Web Api, pero a la url de dicho browser abrá que agregarle "/swagger/index.html" para poder ver el swagger del microservicio.
