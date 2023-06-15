@@ -132,7 +132,7 @@ Podrán observarse los Services levantados en el cluster. En particular podremos
 <br> * Imagen de dashboard de minikube *
 
 
-## Apagado de los Pods y el Service
+## Eliminación del Deployment y el Service
 Elimino el service
 ```powershell
 kubectl delete service transferencias-svc
