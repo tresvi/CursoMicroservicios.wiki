@@ -125,13 +125,15 @@ En ella podrán verse los 5 pods creados en el presente ejemplo. Cada pod posee 
 Podrán observarse los Services levantados en el cluster. En particular podremos ver el transferencias-svc que es el definido por nostros para exponer los pod del microservicio de transferencia al exterior.
 
 ## Apagado de los Pods y el Service
+Elimino el service
 ```powershell
 kubectl delete service transferencias-svc
 ```
+Elimino el deploy
 ```powershell
 kubectl delete deployment transferencias-deploy
 ```
-Para detener la ejecución de minikube en su equipo
+Detengo la ejecución de minikube en el equipo
 ```powershell
 minikube stop
 ```
