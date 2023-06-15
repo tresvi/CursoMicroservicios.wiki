@@ -53,7 +53,7 @@ A continuación se destacan los puntos mas interesantes en las entradas del arch
   5. **env**: Expone una lista de variables de entorno que serán incluidas en el contenedor. Por cada variable descriptam se deberá especificar su nombre (propiedad **name**) y su valor (propiedad **value**).
 
 ### Nota sobre las variables de Entorno
-Las variables de entorno mostradas anteriormente, para el caso de esta Api, coinciden con las properties mas importantes del archivo de configuración de la Api que se está deployando, esto no es casualidad, si no que se hace adrede para que la aplicación utilice estas en lugar de las que tiene en el archivo de configuración. Dicha funcionalidad es propia de las funciones de lectura de configuración de .NET 6, por lo que a nivel codigo no hace falta hacer ninguna adecuación. Las funciones de lectura de configuración tienen una prioridad definida en la cual primero buscan la configuración en una variable de entorno, y en caso de no encontrarla, utilizarán el archivo appsetings.json, de esta manera, se facilita el debug en desarrollo y el deploy en producción.
+Las variables de entorno mostradas anteriormente, para el caso de esta Api, coinciden con las properties mas importantes del archivo de configuración de la Api que se está deployando, esto no es casualidad, si no que se hace adrede para que la aplicación utilice estas en lugar de las que tiene en el archivo de configuración "appsettings.json". Dicha funcionalidad es propia de las funciones de lectura de configuración de .NET 6, por lo que a nivel codigo no hace falta hacer ninguna adecuación. Las funciones de lectura de configuración tienen una prioridad definida en la cual primero buscan la configuración en una variable de entorno, y en caso de no encontrarla, utilizarán el archivo appsetings.json, de esta manera, se facilita el debug en desarrollo y el deploy en producción.
 
 ## Archivo Service
 Es el archivo necesario para crear el servicio que conecte el pod recien creado con la red externa para que dicha aplicación pueda ser consumida por clientes.
@@ -114,6 +114,9 @@ minikube service transferencias-svc
 Donde "transferencias-svc" hace referencia a la propiedad "name" definida en el archivo del template del servicio "transferencias-service.yml"
 Una vez ejecutado, se abrirá un browser llevandonos al microservicio Transferencias Web Api, pero a la url de dicho browser abrá que agregarle "/swagger/index.html" para poder ver el swagger del microservicio.
 
+## Deploy de los otros microservicios/aplicaciones de este repositorio
+Siguiendo el procedimiento marcado en este documento, de forma totalmente analoga, podran ejecutarse los deploys y services de los demas microservicios/aplicaciones. En caso de agregar nuevos servicios, pueden tomarse de base los archivos antes expuestos.
+
 ## Dashboard de minikube
 
 ### Sección Deployments
@@ -121,8 +124,13 @@ Muestra los deployments realizados en el cluster. En este ejemplo, nos interesar
 ### Sección Pods
 En ella podrán verse los 5 pods creados en el presente ejemplo. Cada pod posee mas opciones en el menú de los 3 puntos del lado izquierdo. En particular puede ser de mucha utilidad la opicón "Ejecutar", que abrirá una consola dentro del pod seleccionado, permitiendo ejecutar comandos en el, revisando la salida por consola, o bien, revisando archivos de logs.
 
+<br> * Imagen de pantalla de 5 pods *
+
 ### Sección Services
 Podrán observarse los Services levantados en el cluster. En particular podremos ver el transferencias-svc que es el definido por nostros para exponer los pod del microservicio de transferencia al exterior.
+
+<br> * Imagen de dashboard de minikube *
+
 
 ## Apagado de los Pods y el Service
 Elimino el service
