@@ -85,7 +85,7 @@ A continuación se destacan los puntos mas interesantes en las entradas del arch
    3. targetport: es el puerto del pod al cual el "port" mencionado en el punto anterior, se conectará. 
   Para clarificar lo recién explicado, se muestra a continuación un grafico de como un cliente externo llega a un pod. En el se vé que la unica manera posible de acceder a los pods dentro del Nodo es por medio de un Service.
 
-<br> * Imagen *
+![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Kubernetes_Network_Schema.png)
 
 ## Ejecución del deployment
 En primer lugar, se deberá tener instalado minikube corriendo localmente. Minikube es un cluster de kubernetes de un solo nodo containerizado. El mismo internamente corre en docker (al iniciar minikube, podrá verse el contenedor de minikube corriendo en el docker local)
@@ -117,19 +117,25 @@ Una vez ejecutado, se abrirá un browser llevandonos al microservicio Transferen
 ## Deploy de los otros microservicios/aplicaciones de este repositorio
 Siguiendo el procedimiento marcado en este documento, de forma totalmente analoga, podran ejecutarse los deploys y services de los demas microservicios/aplicaciones. En caso de agregar nuevos servicios, pueden tomarse de base los archivos antes expuestos.
 
+## Verificar la infraestrucutra desplegada
+Para verificar los objetos desplegados, sus propiedades, IPs internas y sus estados, se podrán usar los siguientes comandos.
+
+
 ## Dashboard de minikube
 
 ### Sección Deployments
 Muestra los deployments realizados en el cluster. En este ejemplo, nos interesará ver transferencias-deploy.
+![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Depoloyments.png)
+
 ### Sección Pods
 En ella podrán verse los 5 pods creados en el presente ejemplo. Cada pod posee mas opciones en el menú de los 3 puntos del lado izquierdo. En particular puede ser de mucha utilidad la opicón "Ejecutar", que abrirá una consola dentro del pod seleccionado, permitiendo ejecutar comandos en el, revisando la salida por consola, o bien, revisando archivos de logs.
 
-<br> * Imagen de pantalla de 5 pods *
+![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Pods.png)
 
 ### Sección Services
 Podrán observarse los Services levantados en el cluster. En particular podremos ver el transferencias-svc que es el definido por nostros para exponer los pod del microservicio de transferencia al exterior.
 
-<br> * Imagen de dashboard de minikube *
+![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Services.png)
 
 
 ## Eliminación del Deployment y el Service
