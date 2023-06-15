@@ -118,14 +118,27 @@ Una vez ejecutado, se abrirá un browser llevandonos al microservicio Transferen
 Siguiendo el procedimiento marcado en este documento, de forma totalmente analoga, podran ejecutarse los deploys y services de los demas microservicios/aplicaciones. En caso de agregar nuevos servicios, pueden tomarse de base los archivos antes expuestos.
 
 ## Verificar la infraestrucutra desplegada
-Para verificar los objetos desplegados, sus propiedades, IPs internas y sus estados, se podrán usar los siguientes comandos.
+Para verificar los objetos desplegados, sus propiedades, IPs internas y sus estados, se podrán usar los siguientes comandos:
+```powershell
+kubectl get deployments
+```
+Muestra todos los deployments realizados en el cluster
+```powershell
+kubectl get services
+```
+Muestra todos los services creados en el cluster
+```powershell
+kubectl get pods -o wide
+```
+Muestra todos los pods ejecutandose en el cluster. En el ejemplo seráan 5 replicas del mismo.
 
 
 ## Dashboard de minikube
 
 ### Sección Deployments
 Muestra los deployments realizados en el cluster. En este ejemplo, nos interesará ver transferencias-deploy.
-![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Depoloyments.png)
+
+![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Deployments.png)
 
 ### Sección Pods
 En ella podrán verse los 5 pods creados en el presente ejemplo. Cada pod posee mas opciones en el menú de los 3 puntos del lado izquierdo. En particular puede ser de mucha utilidad la opicón "Ejecutar", que abrirá una consola dentro del pod seleccionado, permitiendo ejecutar comandos en el, revisando la salida por consola, o bien, revisando archivos de logs.
