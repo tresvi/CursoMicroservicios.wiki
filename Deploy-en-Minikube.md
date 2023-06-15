@@ -118,7 +118,7 @@ Una vez ejecutado, se abrirá un browser llevandonos al microservicio Transferen
 Siguiendo el procedimiento marcado en este documento, de forma totalmente analoga, podran ejecutarse los deploys y services de los demas microservicios/aplicaciones. En caso de agregar nuevos servicios, pueden tomarse de base los archivos antes expuestos.
 
 ## Verificar la infraestrucutra desplegada
-Para verificar los objetos desplegados, sus propiedades, IPs internas y sus estados, se podrán usar los siguientes comandos:
+Para verificar los objetos desplegados, sus propiedades, IPs internas y sus estados, se podrá usar el dashboard mencionado en la primer [(ver ejemplo)](https://github.com/tresvi/CursoMicroservicios/wiki/Dashboard-de-minikube) sección o bién los siguientes comandos:
 ```powershell
 kubectl get deployments
 ```
