@@ -145,3 +145,7 @@ Detengo la ejecución de minikube en el equipo
 ```powershell
 minikube stop
 ```
+Elimina el contenedor utilizado para Minikube
+```powershell
+minikube delete
+```
