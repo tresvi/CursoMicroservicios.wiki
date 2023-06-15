@@ -132,25 +132,6 @@ kubectl get pods -o wide
 ```
 Muestra todos los pods ejecutandose en el cluster. En el ejemplo seráan 5 replicas del mismo.
 
-
-## Dashboard de minikube
-
-### Sección Deployments
-Muestra los deployments realizados en el cluster. En este ejemplo, nos interesará ver transferencias-deploy.
-
-![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Deployments.png)
-
-### Sección Pods
-En ella podrán verse los 5 pods creados en el presente ejemplo. Cada pod posee mas opciones en el menú de los 3 puntos del lado izquierdo. En particular puede ser de mucha utilidad la opicón "Ejecutar", que abrirá una consola dentro del pod seleccionado, permitiendo ejecutar comandos en el, revisando la salida por consola, o bien, revisando archivos de logs.
-
-![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Pods.png)
-
-### Sección Services
-Podrán observarse los Services levantados en el cluster. En particular podremos ver el transferencias-svc que es el definido por nostros para exponer los pod del microservicio de transferencia al exterior.
-
-![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/Minikube_Dashboard_Services.png)
-
-
 ## Eliminación del Deployment y el Service
 Elimino el service
 ```powershell
