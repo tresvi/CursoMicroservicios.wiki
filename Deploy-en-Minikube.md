@@ -44,7 +44,7 @@ spec:
 ```
 
 A continuación se destacan los puntos mas interesantes en las entradas del archivo:
-* Replicas: Es el numero de pods que se levantaran en simultaneo de la aplicación en cuestión. Recordar que es buena práctica que un Pod solo contenga un contenedor de la aplicación en cuestión.
+* Replicas: Es el numero de pods que se levantaran en simultaneo de la aplicación en cuestión (5 en este caso). Recordar que es buena práctica que un Pod solo contenga un contenedor de la aplicación en cuestión.
 * Containers: Define las propiedades del contenedor que ejecutará la app. Dentro de este tag, podemos ver las siguientes e importantes propiedades:
   1. **kind**: Tipo de archivo.
   2. **name**: Nombre que se le dará a la instancia.
@@ -87,8 +87,40 @@ A continuación se destacan los puntos mas interesantes en las entradas del arch
 
 <br> * Imagen *
 
-Ejecución del deployment
-En primer lugar, se deberá tener instalado minikube
+## Ejecución del deployment
+En primer lugar, se deberá tener instalado minikube corriendo localmente. Minikube es un cluster de kubernetes de un solo nodo containerizado. El mismo internamente corre en docker (al iniciar minikube, podrá verse el contenedor de minikube corriendo en el docker local)
+Como primer punto, deberá ejecutarse el siguiente comando para iniciar minikube
+
+```powershell
+minikube start
+```
+Una vez que haya terminado el inicio de minikube, ejecutar el comando para iniciar el dashboard gráfico de minikube
+```powershell
+minikube dashboard
+```
+Este comando abrirá un browser en una pagina local que permite visualizar el estado de minikube, sus pods, services, etc.
+A continuación ejecutar el deploy del microservicio de transferencias. Para esto, abrir una nueva consola de powershell, situarse en la carpeta donde se encuentre el mismo y ejecutar la siguiente linea de comando
+```powershell
+minikube apply -f transferencias-deploy.yml
+```
+Hasta este punto, tendremos los pods del microservicio (5 en este ejemplo), pero los mismos estan en una red privada dentro del nodo, con lo cual no son accesibles. Para poder acceder a ellos debemos ejecutar el archivo que crea el Service
+```powershell
+minikube apply -f transferencias-service.yml
+```
+Una vez levantado el servicio, en caso de windows, aun no se podrá acceder hasta que no se ejecute el siguiente comando:
+```powershell
+minikube service transferencias-svc
+```
+Donde "transferencias-svc" hace referencia a la propiedad "name" definida en el archivo del template del servicio "transferencias-service.yml"
+Una vez ejecutado, se abrirá un browser llevandonos al microservicio Transferencias Web Api, pero a la url de dicho browser abrá que agregarle "/swagger/index.html" para poder ver el swagger del microservicio.
+
+kubectl delete service transferencias-svc
+kubectl delete deployment transferencias-deploy
+
+Si no se quiere continuar con mas laboratorios:
+minikube stop
+Si se quiere borrar el trabajo hecho:
+minikube delete
 
 **EN CONSTRUCCION**
 
