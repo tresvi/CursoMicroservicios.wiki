@@ -114,18 +114,24 @@ minikube service transferencias-svc
 Donde "transferencias-svc" hace referencia a la propiedad "name" definida en el archivo del template del servicio "transferencias-service.yml"
 Una vez ejecutado, se abrirá un browser llevandonos al microservicio Transferencias Web Api, pero a la url de dicho browser abrá que agregarle "/swagger/index.html" para poder ver el swagger del microservicio.
 
+## Dashboard de minikube
+
+### Sección Deployments
+Muestra los deployments realizados en el cluster. En este ejemplo, nos interesará ver transferencias-deploy.
+### Sección Pods
+En ella podrán verse los 5 pods creados en el presente ejemplo. Cada pod posee mas opciones en el menú de los 3 puntos del lado izquierdo. En particular puede ser de mucha utilidad la opicón "Ejecutar", que abrirá una consola dentro del pod seleccionado, permitiendo ejecutar comandos en el, revisando la salida por consola, o bien, revisando archivos de logs.
+
+### Sección Services
+Podrán observarse los Services levantados en el cluster. En particular podremos ver el transferencias-svc que es el definido por nostros para exponer los pod del microservicio de transferencia al exterior.
+
+## Apagado de los Pods y el Service
+```powershell
 kubectl delete service transferencias-svc
+```
+```powershell
 kubectl delete deployment transferencias-deploy
-
-Si no se quiere continuar con mas laboratorios:
+```
+Para detener la ejecución de minikube en su equipo
+```powershell
 minikube stop
-Si se quiere borrar el trabajo hecho:
-minikube delete
-
-**EN CONSTRUCCION**
-
-## Prueba 
-minikube start <br>
-minikube dashboard <br>
-**EN CONSTRUCCION**
-
+```
