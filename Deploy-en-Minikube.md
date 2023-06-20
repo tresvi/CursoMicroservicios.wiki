@@ -1,3 +1,6 @@
+# Prerrequisitos
+Tener instalado Minikube, tal como se explica en el siguiente [instructivo](https://github.com/diegochavezcarro/kube-labs/blob/main/instrucciones.txt).
+
 # Archivos necesarios para el deploy
 El presente deploy de aplicación en minikube se realizará utilizando un archivo de Deploy (instalación de la aplicacion propiamente dicha) y otro para levantar un service (pod extra para interfacear el pod de la aplicación con la red externa).
 Todos los archivos aqui mostrados, se encuentran presentes en el codigo de este repositorio y listo para usar.
