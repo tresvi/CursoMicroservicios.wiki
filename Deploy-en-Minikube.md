@@ -9,7 +9,7 @@ Todos los archivos aqui mostrados, se encuentran presentes en el codigo de este 
 Es el archivo necesario para desplegar la aplicación dentro del cluster. 
 
 ### Creación de archivo para el Deploy
-Para realizar el deploy del proyecto en minikube/kubernetes, será necesario crear un archivo que describa el proceso de despliegue del mismo. Para el ejemplo de la Api de transferencias, dicho archivo es el siguiente:
+Para realizar el deploy del proyecto en minikube/kubernetes, será necesario crear un archivo que describa el proceso de despliegue del mismo. En él se pueden definir la cantidad de instancias ejecutandose y sobre que imagen de docker, entre otras cosas. Para el ejemplo de la Api de transferencias, dicho archivo es el siguiente:
 
 ```yaml
 apiVersion: apps/v1
