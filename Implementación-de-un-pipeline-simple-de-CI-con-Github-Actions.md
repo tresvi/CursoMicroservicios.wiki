@@ -84,16 +84,23 @@ El mismo puede encontrarse en la carpeta .github/workflows del repositorio
 * Sección **jobs**. Contiene los "Jobs" a realizarse. En este caso son 2, el de compilación llamado **"build-project"** y el de release llamado **"release-project"**
 
 #### Sección **"build-project"**
-* **runs-on**: Indica el tipo de sistema operativo que tendrá el contenedor donde se ejecutará el job. En este caso se elige ubuntu en su ultima versión (se recomienda siempre especificar una puntual)
-* Colección **steps**: En esta sección se colocarán todos las tareas que debe ejecutar el job.
+Se encarga de realizar la compilacion de la aplicación.
+* **runs-on**: Indica el tipo de sistema operativo que tendrá el contenedor donde se ejecutará el job. En este caso se elige ubuntu en su ultima versión. (se recomienda siempre especificar una puntual)
+* Colección **steps**: En esta sección se colocarán todos los pasos que debe ejecutar el job.
 * Paso **- uses: actions/checkout@v2**: Este tipo de tarea, corresponde a una action predefinida llamada [actions/setup-dotnet](https://github.com/actions/checkout/tree/v2/) que se encarga de copiar el codigo fuente del repositorio al contenedor del job
 * Paso **- name: Setup .NET**: Por medio de la action predefinida [actions/setup-dotnet](https://github.com/actions/setup-dotnet/tree/v1/), instalada el SDK de .NET 6.0.x siendo x la ultima sub version disponible.
 * Paso **- name: Restaurar dependencias**: Ejecuta el comando de consola _dotnet restore_ en el contenedor, lo que realiza la restauracion de los paquetes nuget que el proyecto pudiera tener.
 * Paso **- name: Build**: Ejecuta el comando de consola _dotnet build --no-restore_ dentro del contenedor, el cual compilará al proyecto
 * Paso **- name: Test**: Ejecuta el comando de consola _dotnet test --no-build --verbosity normal_ el cual ejecutará Test unitarios/ eintegración en caso de haberlos.
 * Paso **- name: Publish de servicio**: Ejecuta el comando para embalar todo el proyecto en una carpeta con todas sus dependenciaas.
-* Paso **- name: Subir compilado**: Por medio de la action 
+* Paso **- name: Subir compilado**: Por medio de la action [actions/upload-artifact](https://github.com/actions/upload-artifact/tree/v3/) subirá la aplicación recien publicada a una carpeta temporal (por default dura 90 dias) para que el siguiente Job pueda tomarla.
 
+
+#### Sección **"release-project"**
+Se encarga de realizar la publicación del compilado en la sección [Release](https://github.com/tresvi/CursoMicroservicios/releases) del repositorio correspondiente.
+* **runs-on**: Indica el tipo de sistema operativo que tendrá el contenedor donde se ejecutará el job. En este caso se elige ubuntu en su ultima versión.
+* **needs: build-project**: Indica que para que este job se ejecute, primero debe haber finalizado el de build-project
+* Colección **steps**: En esta sección se colocarán todos los pasos que debe ejecutar el job.
 
 
 
