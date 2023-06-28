@@ -107,4 +107,19 @@ Se encarga de realizar la publicación del compilado en la sección [Release](ht
 También se le define un id, para poder referenciarlo en el próximo paso.
 * Paso **- name: Subida de assets**: Sube el ensamblado final comprimido al espacio de release recién creado utilizando la action [actions/upload-release-asset](https://github.com/actions/upload-release-asset/tree/v1/). Esta action necesita de la URL del release creado, y el token de seguridad nuevamente, ya que subirá el archivo al espcio de la release antes creado.
 
+## Creación de Secret
+El Token será necesario para algunas action que necesitan modificar el repositorio. El mismo se puede crear desde la pestaña Settings, en la sección "Secrets and variables"/"Actions". Ahi se deberá crear un secret con el nombre referido en el pipeline.
+
+# Ejecución del pipeline
+Al hacer un push a la rama main el pipeline se ejecutará automáticamente, pudiendose ver en tiempo real el estado del mismo en el tab action dentro del repo., seleccionando el pipeline correspondiente.
+
+
+
+Si se elige el paso correspondiente, se mostrará el detalle de cada paso con lo impreso por consola por los procesos en ejecución.
+
+Si no hubo ningun fallo en el pipeline, si nos dirigimos a la sección Releases del repositorio, veremos los binarios publicados como zip y una copia del codigo fuente que lo originó.
+
+
+
+
       
