@@ -121,8 +121,8 @@ Al hacer un push a la rama main el pipeline se ejecutará automáticamente, pudi
 
 Si se elige el paso correspondiente, se mostrará el detalle de cada paso con lo impreso por consola por los procesos en ejecución.
 <br>
-https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/CI_Run_Job.png
-
+![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/CI_Run_Job.png)
+<br>
 Si no hubo ningun fallo en el pipeline, si nos dirigimos a la sección Releases del repositorio.
 <br>  
 ![Seccion Releases](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/CI_Cuadro_Releases.png)
