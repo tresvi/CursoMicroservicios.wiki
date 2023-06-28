@@ -9,5 +9,6 @@ Este repositorio esta destinado a brindar codigo de apoyo y los procedimientos n
 * [Creación de Dockerfile y subida de imagen repositorio Docker Hub](https://github.com/tresvi/CursoMicroservicios/wiki/Creaci%C3%B3n-de-Dockerfile-y-subida-de-Imagen-repositorio-Docker-Hub)
 * [Deploy en minikube](https://github.com/tresvi/CursoMicroservicios/wiki/Deploy-en-Minikube)
 * [Dashboard minikube](https://github.com/tresvi/CursoMicroservicios/wiki/Dashboard-de-minikube) 
+* [Implementación de un pipeline simple de CI](https://github.com/tresvi/CursoMicroservicios/wiki/Implementaci%C3%B3n-de-un-pipeline-simple-de-CI-con-Github-Actions)
 
 
