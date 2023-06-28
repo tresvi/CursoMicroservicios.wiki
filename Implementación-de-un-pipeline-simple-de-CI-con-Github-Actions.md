@@ -93,7 +93,7 @@ Se encarga de realizar la compilacion de la aplicación.
 * Paso **- name: Build**: Ejecuta el comando de consola _dotnet build --no-restore_ dentro del contenedor, el cual compilará al proyecto
 * Paso **- name: Test**: Ejecuta el comando de consola _dotnet test --no-build --verbosity normal_ el cual ejecutará Test unitarios/ eintegración en caso de haberlos.
 * Paso **- name: Publish de servicio**: Ejecuta el comando para embalar todo el proyecto en una carpeta con todas sus dependenciaas.
-* Paso **- name: Subir compilado**: Por medio de la action [actions/upload-artifact](https://github.com/actions/upload-artifact/tree/v3/) subirá la aplicación recien publicada a una carpeta temporal (por default dura 90 dias) para que el siguiente Job pueda tomarla.
+* Paso **- name: Subir compilado**: Por medio de la action [actions/upload-artifact](https://github.com/actions/upload-artifact/tree/v3/) subirá la aplicación recien publicada ("artefacto") a una carpeta temporal (por default dura 90 dias) para que el siguiente Job pueda tomarla.
 
 
 #### Sección **"release-project"**
@@ -101,6 +101,10 @@ Se encarga de realizar la publicación del compilado en la sección [Release](ht
 * **runs-on**: Indica el tipo de sistema operativo que tendrá el contenedor donde se ejecutará el job. En este caso se elige ubuntu en su ultima versión.
 * **needs: build-project**: Indica que para que este job se ejecute, primero debe haber finalizado el de build-project
 * Colección **steps**: En esta sección se colocarán todos los pasos que debe ejecutar el job.
+* Paso **- uses: actions/download-artifact@v3**: Utiliza la action [actions/setup-dotnet](https://github.com/actions/download-artifact/tree/v3/) la cual  desacarga una copia del artefacto de la carpeta temporal (subido al final del job de compilacion).
+* Paso **- name: Compresion de artifact**: Comprimo el artefacto usando la action [thedoctor0/zip-release](https://github.com/thedoctor0/zip-release/tree/master/) 
+* Paso **- name: Creacion de Github release**: Crea una release en la sección de Releases del repositorio usando el action [actions/create-release](https://github.com/actions/create-release/tree/v1/). Dicha action necesitará un token de seguridad para realizar cambios sobre el repositorio (subir el release). Tambien en ella, se le debe definir el nombre del Release,  en este ejemplo dado que es muy simple se genera un numero de version aprovechando la variable global que contiene la cantidad de ejecuciones del pipeline. En una situación real, se recomienda usar un esquma como gitflow github version.
+También se le define un id, para poder referenciarlo en el próximo paso.
+* Paso **- name: Subida de assets**: Sube el ensamblado final comprimido al espacio de release recién creado utilizando la action [actions/upload-release-asset](https://github.com/actions/upload-release-asset/tree/v1/). Esta action necesita de la URL del release creado, y el token de seguridad nuevamente, ya que subirá el archivo al espcio de la release antes creado.
 
-
-
+      
