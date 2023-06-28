@@ -123,9 +123,12 @@ Si se elige el paso correspondiente, se mostrará el detalle de cada paso con lo
 <br>
 https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/CI_Run_Job.png
 
-Si no hubo ningun fallo en el pipeline, si nos dirigimos a la sección Releases del repositorio, veremos los binarios publicados como zip y una copia del codigo fuente que lo originó.
+Si no hubo ningun fallo en el pipeline, si nos dirigimos a la sección Releases del repositorio.
+<br>  
 ![Seccion Releases](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/CI_Cuadro_Releases.png)
 <br>
+Aquí podremos ver la nueva relese con la fecha reciente y un link para bajar tanto los binarios como el codigo fuente correspondiente.
+<br>  
 ![](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/CI_Seccion_Releases.png)
 
 
