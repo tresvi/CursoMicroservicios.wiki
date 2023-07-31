@@ -8,7 +8,7 @@ Las Github Actions son un conjunto de carácterísticas de automatización integ
 Por estas razones se elige para realizar la automatización de la compilación y el release del software.
 
 ## Pipeline de compilacion y Release.
-Para realizar una automatización, simplemente se debe crear la estrucutra de carpetas .github/workflow en la raiz del repositorio, y luego colocar un archivo .yml con los pasos de automatización deseados. PAra el caso del microservicio de transferencias, se utilizará el siguiente:
+Para realizar una automatización, simplemente se debe crear la estrucutra de carpetas **.github/workflow** en la raiz del repositorio, y luego colocar un archivo .yml con los pasos de automatización deseados. PAra el caso del microservicio de transferencias, se utilizará el siguiente:
 
 ```yaml
 name: Transferencias Deployment Pipeline
