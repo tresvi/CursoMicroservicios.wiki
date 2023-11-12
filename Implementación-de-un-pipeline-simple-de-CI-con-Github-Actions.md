@@ -22,7 +22,7 @@ jobs:
   build-project:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Setup .NET
@@ -69,12 +69,12 @@ jobs:
       - name: Subida de assets
         uses: actions/upload-release-asset@v1
         env:
-          GITHUB_TOKEN: ${{ secrets.secrets.GITHUB_TOKEN}}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.nueva-release.outputs.upload_url }}
           asset_path: ./build.zip
           asset_name: transferencias-build-v1.0.${{ github.run_number }}.zip
-          asset_content_type: application/zip          
+          asset_content_type: application/zip            
 ```
 El mismo puede encontrarse en la carpeta .github/workflows del repositorio
 
@@ -105,14 +105,18 @@ Se encarga de realizar la publicación del compilado en la sección [Release](ht
 * Paso **- name: Compresion de artifact**: Comprimo el artefacto usando la action [thedoctor0/zip-release](https://github.com/thedoctor0/zip-release/tree/master/) 
 * Paso **- name: Creacion de Github release**: Crea una release en la sección de Releases del repositorio usando el action [actions/create-release](https://github.com/actions/create-release/tree/v1/). Dicha action necesitará un token de seguridad para realizar cambios sobre el repositorio, **pero el mismo no sera necesario definirlo, ya la action se encarga de tramitarlo internamente con la api**. Tambien en ella, se le debe definir el nombre del Release,  en este ejemplo dado que es muy simple se genera un numero de version aprovechando la variable global que contiene la cantidad de ejecuciones del pipeline. En una situación real, se recomienda usar un esquma como gitflow github version.
 También se le define un id, para poder referenciarlo en el próximo paso.
-* Paso **- name: Subida de assets**: Sube el ensamblado final comprimido al espacio de release recién creado utilizando la action [actions/upload-release-asset](https://github.com/actions/upload-release-asset/tree/v1/). Esta action necesita de la URL del release creado, y el token de seguridad nuevamente, ya que subirá el archivo al espcio de la release antes creado.
+* Paso **- name: Subida de assets**: Sube el ensamblado final comprimido al espacio de release recién creado utilizando la action [actions/upload-release-asset](https://github.com/actions/upload-release-asset/tree/v1/). Esta action necesita de la URL del release creado, y un token de seguridad, ya que subirá el archivo al espcio de la release antes creado. Este token puede ser un PAT comun, o como en este caso el GITHUB_TOKEN, el cual es un token que se crea automaticamente al iniciar el JOB y se destruye al terminar el mismo.
 
 La lista completa de Github Actions puede verse [aquí](https://github.com/actions)
 
-## Creación de Secret
-El Token será necesario para algunas action que necesitan modificar el repositorio. El mismo se puede crear desde la pestaña Settings, en la sección "Secrets and variables"/"Actions". Ahi se deberá crear un secret con el nombre referido en el pipeline.  
+## GITHUB_TOKEN
+Es un Token será necesario para algunas action que necesitan modificar el repositorio. Si bien en su lugar `puede usarse un Personal Access Token (PAT), se recomienda utilizar el GITHUB_TOKEN, el cual se crea automaticamente al iniciar el job y luego se destruye, de esta manera, siendo mucho mas seguro que un PAT tradicional, el cual podria ser robado y representaria un expuesto de seguridad. En este caso, podemos ver que se utiliza en el Step **Subida de Assets** en la linea **GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}**. Para poder utilizarlo en esta tarea, hay que revisar que se encuntre habilitado el permiso de escritura del mismo. Para esto dirigirse a Settings/Actions/General (como se indica en la imagen).
 <br>
-![Secrets](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/CI_Secrets.png)
+![Secrets](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/GITHUB_TOKEN_Paso1.png)
+<br>
+Verificar que se encuentre habilitada la opción **"Read and Write Permissions"**
+<br>
+![Secrets](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/GITHUB_TOKEN_Paso2.png)
 
 # Ejecución del pipeline
 Al hacer un push a la rama main el pipeline se ejecutará automáticamente, pudiendose ver en tiempo real el estado del mismo en el tab action dentro del repo, seleccionando el pipeline correspondiente.
