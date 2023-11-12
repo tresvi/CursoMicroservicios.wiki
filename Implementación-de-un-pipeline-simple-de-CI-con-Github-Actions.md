@@ -113,10 +113,10 @@ La lista completa de Github Actions puede verse [aquí](https://github.com/actio
 Es un Token será necesario para algunas action que necesitan modificar el repositorio. Si bien en su lugar `puede usarse un Personal Access Token (PAT), se recomienda utilizar el GITHUB_TOKEN, el cual se crea automaticamente al iniciar el job y luego se destruye, de esta manera, siendo mucho mas seguro que un PAT tradicional, el cual podria ser robado y representaria un expuesto de seguridad. En este caso, podemos ver que se utiliza en el Step **Subida de Assets** en la linea **GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}**. Para poder utilizarlo en esta tarea, hay que revisar que se encuntre habilitado el permiso de escritura del mismo. Para esto dirigirse a Settings/Actions/General (como se indica en la imagen).
 <br>
 ![Secrets](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/GITHUB_TOKEN_Paso1.png)
-<br>
+<br><br><br>
 Verificar que se encuentre habilitada la opción **"Read and Write Permissions"**
-<br>
-![Secrets](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/GITHUB_TOKEN_Paso2.png)
+<br><br><br>
+![Secrets](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/GITHUB_TOKEN_Paso3.png)
 
 # Ejecución del pipeline
 Al hacer un push a la rama main el pipeline se ejecutará automáticamente, pudiendose ver en tiempo real el estado del mismo en el tab action dentro del repo, seleccionando el pipeline correspondiente.
