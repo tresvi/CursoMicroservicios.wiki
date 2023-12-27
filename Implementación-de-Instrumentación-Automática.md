@@ -1,5 +1,5 @@
 ## Objetivo
-Realizar una implementación básica de Instrumentación Automatica (es decir, sin tener que tocar codigo para crear eventos personalizados) con Opentelemtry. Cabe destacar que este tipo de implementación de OpenTelemtry es la mas sencilla, pero en soluciones de gran tamaño, se utilizan colectores de metricas y/o se exponen endpoints en las aplicaciones para que los mismos sean obtenidos, además de exponer métricas personalizadas.
+Realizar una implementación básica de Instrumentación Automatica (es decir, sin tener que tocar codigo para crear eventos personalizados) con Opentelemtry. Cabe destacar que este tipo de implementación de OpenTelemtry es la mas sencilla, pero en soluciones de gran tamaño, se utilizan colectores de metricas y/o se exponen endpoints en las aplicaciones para que los mismos sean obtenidos por otro sistema activamente, además de exponer métricas personalizadas.
 
 ## Implementación
 ### Paquetes Nuget
