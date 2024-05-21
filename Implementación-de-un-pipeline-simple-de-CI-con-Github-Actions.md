@@ -79,7 +79,7 @@ jobs:
 El mismo puede encontrarse en la carpeta .github/workflows del repositorio
 
 ## Secciones del archivo .yml
-* Calve **name**: Indica el nombre del pipeline
+* Clave **name**: Indica el nombre del pipeline
 * Sección **on**: Indica los eventos ante los cuales se debe ejecutar el contenido del archivo. En este caso, se realizará cuando se haga un push a la rama "main"
 * Sección **jobs**. Contiene los "Jobs" a realizarse. En este caso son 2, el de compilación llamado **"build-project"** y el de release llamado **"release-project"**
 
@@ -110,7 +110,7 @@ También se le define un id, para poder referenciarlo en el próximo paso.
 La lista completa de Github Actions puede verse [aquí](https://github.com/actions)
 
 ## GITHUB_TOKEN
-Es un Token será necesario para algunas action que necesitan modificar el repositorio. Si bien en su lugar `puede usarse un Personal Access Token (PAT), se recomienda utilizar el GITHUB_TOKEN, el cual se crea automaticamente al iniciar el job y luego se destruye, de esta manera, siendo mucho mas seguro que un PAT tradicional, el cual podria ser robado y representaria un expuesto de seguridad. En este caso, podemos ver que se utiliza en el Step **Subida de Assets** en la linea **GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}**. Para poder utilizarlo en esta tarea, hay que revisar que se encuntre habilitado el permiso de escritura del mismo. Para esto dirigirse a Settings/Actions/General (como se indica en la imagen).
+El Token será necesario para algunas action que necesitan modificar el repositorio. Si bien en su lugar `puede usarse un Personal Access Token (PAT), se recomienda utilizar el GITHUB_TOKEN, el cual se crea automaticamente al iniciar el job y luego se destruye, de esta manera, siendo mucho mas seguro que un PAT tradicional, el cual podria ser robado y representaria un expuesto de seguridad. En este caso, podemos ver que se utiliza en el Step **Subida de Assets** en la linea **GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}**. Para poder utilizarlo en esta tarea, hay que revisar que se encuntre habilitado el permiso de escritura del mismo. Para esto dirigirse a Settings/Actions/General (como se indica en la imagen).
 <br>
 ![Secrets](https://github.com/tresvi/CursoMicroservicios/blob/main/Wiki/Imagenes/GITHUB_TOKEN_Paso1.png)
 <br><br><br>
